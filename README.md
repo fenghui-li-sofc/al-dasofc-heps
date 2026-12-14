@@ -1,23 +1,25 @@
-# GPR analysis of high-entropy perovskite anodes
+# Active learning for high-entropy perovskite anodes
 
-Code and predictions for the study of ammonia conversion on high-entropy perovskite anodes. The package supports archived-result verification, holdout evaluation, and GPR training with an external training table.
+Three Gaussian process regression (GPR) models predict nitrogen
+adsorption energy, hydrogen adsorption energy and oxygen vacancy
+formation energy (eV) from seven composition-derived features.
 
-# Data
+## Data and code
 
-The candidate space contains 4089 compositions: 76 training, 15 holdout, and 3998 remaining candidates. The computational A-site composition is La0.583Sr0.417.
+[AL_FINAL_106.xlsx](AL_FINAL_106.xlsx) contains 4,089 compositions.
+Starting with 21 DFT-labelled compositions, we added five per
+active-learning round for 17 rounds, bringing the training set
+to 106. We reserved 15 compositions for independent testing and
+predicted the three descriptors for the remaining 3,968.
+
+[AL_FINAL_106.py](AL_FINAL_106.py) fits the models and performs
+five-fold cross-validation grouped by B-site element set.
+
+[select_batch_example.py](select_batch_example.py) illustrates
+one batch selection rule based on predictive uncertainty,
+feature-space coverage and diversity. This standalone example
+is independent of the analysis.
 
 ## Run
 
-Use Python 3.12 with the pinned dependencies, preferably in a virtual environment:
-python -m pip install -r requirements.txt
-
-These commands check archived files, recompute holdout metrics, and generate plots without retraining. Outputs are saved under `results/`.
-Exact reproduction requires the original full-precision features, labels, and identifiers. The SI reports training compositions, labels, and rounds; these do not by themselves supply the complete feature matrix. Cross-validation output includes the supplied training labels.
-
-# Method and provenance
-Three independent GPR models use standardized features, normalized targets, and a Matérn kernel (nu = 2.5) plus white noise. Grouped outer folds evaluate generalization across B-site element combinations; grouped inner folds calibrate uncertainty. Numerical settings are retained in `model_core.py`.
-
-
-## Data
-
-The candidate space contains 4089 compositions: 76 training, 15 holdout, and 3998 remaining candidates. The computational A-site composition is La0.583Sr0.417.
+From the repository root with Python 3.12, run
